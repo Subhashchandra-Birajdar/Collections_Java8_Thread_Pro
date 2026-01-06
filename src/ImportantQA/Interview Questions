@@ -1,0 +1,112 @@
+Q.1 If a method has both try-catch and finally & try block return a value, which value is finally returned ?
+--> try-block returns a value the finally block will still execute running
+
+Q.2 Different ways to create an object in java
+--> using new keyword, reflection, de-serialization or factory method
+
+Q.3 What happens if a class doesn't have default constructor ?
+-> when create an object without parameter java throws a compile time error. runtime jvm check, it creates default constructor
+
+Q.4 Explain the class loading process in java ?
+--> class loading process has three steps
+ class loads, the class verifies and prepare it then run static blocks,initializes static variables, before the class is used
+
+Q.5 can a class loaded twice ?
+--> can not loaded twice, but it can be a loaded different class loaders
+
+Q.6 what happens if you start a thread twice ?
+--> using start() method, then java throws an IllegalThreadState Exception
+
+Q.7 what is the output of calling run instead of start() ?
+--> it run like a normal method in the same thread not in the new one
+new thread is created/started
+
+Q.8 How does java handles memory leaks even though it has garbage collection ?
+--> garbage collection removes only objects that have no reference.
+if objects that have no references, if objects are still referenced but unused the garbage collector won't remove
+them. This causes memory leaks even though Garbage collector is running very properly.
+
+Q.9 How does a hashSet ensures uniqueness internally ?
+-->It stores each elements as a key and before adding checks if the same hash & equals values allReady exist preventing duplicates.
+
+Q.10 what happen if you don't override hashcode() properly ?
+--> If we don't override hashcode properly objects that are equal may different hashes causing duplicates in sets & wrong lookups in map.It breaks equal
+hashcode contract & make collections behave unpredictably.
+
+Q.11 Arraylist & CopyOnWriteArraylist ?
+--> Arraylist : is not thread-safe, multiple threads concurrent data if they modify together
+CopyOnWriteArrayList: thread safe, It makes new copy of list, whenever it modifies & align safe concurrent reads.
+
+Q.12 when would you prefer CopyOnWriteArrayList ?
+--> use when our application has many reads & few writes like caches/Listeners list
+It's great for thread safety without locking but ideal when updates happen very often.
+
+Q.13 what is diff between fail-fast vs fail-safe
+--> FailFast : It throws concurrent modification exception, if collection is changes while iterating.
+    FailSafe : It Don't throw errors because they work on copy of collection, changes don't affect iterations.
+
+Q.14 which collection are failFast and FailSafe
+--> FailFast : ArrayList, LinkedList, hashSet, HashMap, TreeSet, TreeMap.,
+    FailSafe : Hashtable, CopyOnWriteArrayList, CopyOnWriteArraySet, ConcurrentHashMap (this are use in multithreaded env when safe iterations is needed)
+
+Q.15 how would you get return value from a thread ?
+--> we should use callable with executorService submit the task using submit & get the result using future.get, which waits for the threads to finish
+    and return it's output.
+
+Q.16 how does ThreadPoolExecutor manage threads internally?
+--> it keeps pool of a reusable threads when a task comes. It uses an idle threads/ creates one. Finishing threads go back to the pool saving time &
+    avoiding frequent threads creation.
+
+Q.17 what happen if all thread are busy ?
+--> when all threads are busy, then new task waits in the queue until a threads become free.
+    if the queue is full to, the threadPool executor may reject a new task/throw a rejected execution exception.
+
+Q.18 you have 100 tasks, but only 10 threads available, how will you execute all efficiently?
+--> use thread pool executor or executor service with a fixed thread pool of 10 threads. it runs 10 tasks at a time % as soon as one finishes the next
+    task from the queue start automatically.
+
+Q.19 what is volatile keyword & how is it different from synchronized ?
+--> The volatile keyword ensures that changes unlike variable always visible to all threads. unlike synchronized.
+It doesn't lock the code. It just prevents threads from using the cached values, keeping data fresh but atomic.
+
+Q.20 Explain completableFuture class & give a real world example ?
+--> It allows writing asynchronous, non-blocking code. It basically runs task in background & combines result.
+for exa: it can fetch data from multiple api's at once & merge responses without blocking the main thread.
+
+Q.21 what happen behind the seen when a springboot app starts>
+--> when springBoot starts, It runs a main method. It creates springBoot application instance in application context & it scans the components in
+application,auto-configuration & finally starts embeded server(tomcat/jetty)
+
+Q.22 how does auto-configuration work internally ?
+--> springboot checks the classPath loads matching configuration classes from meta spring factories.
+Like spring factories & automatically sets a bean, it based on available dependencies & defined properly.
+
+Q.23 what are the springBoot Starters & how do they simple configuration ?
+--> starters are pre-made bundels like spring-boot-starter-web,data-jpa,security,actuator,test,aop.
+It includes all required library for a feature they simplify setup and avoiding dependency management & letting us start project very quickly with
+minimal configuration.
+
+Q.24 diff @bean & @Component
+--> @Component used to mark a class as automatic detection during component scanning where bean is used inside the configuration class to manually
+defined and return bean, both creates a bean in different ways.
+
+Q.25 if you declare both for the same class, which one takes precedence ? reference of 24Question
+--> bean method takes precedence because it is explicitly defined in a configuration class overriding the automatically detected component bean
+
+Q.26 how does spring manage dependency injection at compile-time/runtime
+--> At runtime, It creates bean & inject beans dynamically when the application context is started based on annotations,configuration & dependency rules
+defined in the application.properties
+
+Q.27 Explain how to secure a RestAPI in springBoot application?
+--> we should use spring security to protect endpoints. It enables https authenticate requests, validate input, set codes rules & rate limits,log/
+encrypt sensitive data & apply consistent exception handling. It test & upgrade the dependency regularly for security patches & monitoring tool.
+
+Q.28 How would you implement role-based access?
+--> Different roles & Authorities, It stored in database for identify provider map to users,using spring security as @PreAuthorize annotation endpoints
+we should checks the roles in filters written 403 forbiden & audit access periodically enforced.
+
+Q.29 implement your own singleton clas(thread-safe) & then asked to implement an LRU cache implementation?
+--> check in chatgpt.
+
+
+

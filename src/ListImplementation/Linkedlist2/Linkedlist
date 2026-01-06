@@ -1,0 +1,14 @@
+Performance Considerations
+=========================
+LinkedList has different performance characteristics compared to ArrayList:
+1. Insertions & Deletions : Better for frequent insertions & deletions in the middle, because it does not
+            require shifting element, as in arrayList.
+2. Random access : LinkedList is slower for random access than arrayList(get(Index), because it has to traverse the list from the beginning
+            to reach the desired index.
+3. Memory overhead : Requires more memory than arrayList because each node requires extra memory to store reference
+            to the next & previous nodes.
+
+
+
+
+

@@ -1,0 +1,5 @@
+// LIFO : last in first out
+Stack extend Vector class, So stack is subclass of vector, inherits all the features of dynamic array but is constrained
+by the stack's LIFO nature
+---------
+

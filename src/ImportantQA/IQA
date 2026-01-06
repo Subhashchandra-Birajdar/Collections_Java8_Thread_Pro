@@ -1,0 +1,21 @@
+sprinboot microservices starter kit v2 - production
+Ready backend
+- includes API Gateway, JWT auth, service discovery, observability(Promotheus + grafana),async messaging,
+and full documentation
+- built for engineers who want real-world architecture not tutorials
+
+why do get
+A compact production guide covering the fundamental that keep system reliable
+-= inside
+- database queries : N+1 problem, indexing, pooling, transactions
+- Error handling : logs,retries, safe error responses
+- caching : invalidation,cache-aside, key design
+- API design : rate limiting, pagination, versioning
+- security : SQLi, XSS, JWT, Secrets
+- Performance : Async vs CPU work, background jobs
+- Observations : logs,metrics,tracing
+- Deployment : Zero-downtime,migration,features flags
+- Common pitfalls : timezones, money precision, race conditions.
+=======================
+Database, Cache, Search Index, Message Queue, Batch Processing,
+======================

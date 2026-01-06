@@ -1,0 +1,88 @@
+HashMap
+====== Map doesn't extend Collection interface
+A map is an object that maps keys to value.
+It cannot contain duplicate keys & each key can map to at most one value.
+Think of it as a dictionary, where you look word(key) to find it's definition(value) ==[ key:101,value:Sham ]
+
+Key characteristics of Map Interface
+=================
+1. Key-Value pair : Each entry in map consists of a key & a value.
+2. Unique Keys : No Two entries can have same key
+3. One value per Key : Each key maps to a single value.
+4. Order : Some implementation maintain insertion order(LinkedHashMap),natural Order(TreeMap),no order(hashMap)
+
+1st Implementation class : HashMap
+========================
+Key Characteristics
+==============
+1. Unordered : doesn't maintain any order of it's elements.
+2. Allows null keys & values : can have one null key & multiple null values.
+3. Not Synchronozed : Not thread-safe; requires external synchronization if used in a multi-threaded context
+4. Performance : offers constant-time performance(O(1)) for basic operations like get&put, assuming the hash function
+                disperses element properly.
+
+Internal Structure of HashMap --------HashTable(Dictionary)
+==========================
+Basic Component of HashMap
+1. Key : The identifier used to retrieve the value
+2. value : The data associated with the key.
+3. Bucket : A place where key-value pair are stored. Think of buckets as cells in a list(array).
+4. Hash function : Convert a key into an index(bucket location) for storage.
+
+- A Hash function is an algorithm that takes an inout(or "key") and returns a fixed-size string of bytes,
+typically a numerical values. the output known as hashcode, hash value/simply hash.
+-The purpose of a hash function is to map data of arbitary size to data of fixed size.
+
+How Data is Stored in HashMap
+---------
+Step 1 : Hashing the Key
+=========
+First, the key is passed through a hash function() to generate a unique hash code(an integer number)
+This hash code helps determine where the key-value pair will be stored in the array(called a "Bucket array").
+
+Step 2 :calculating the index
+=====
+The hash code is then used to calculate an index in the array(Bucket location) using
+int index = hashcode%arraySize;
+The index decides which bucket will hold this key-value pair
+For example;if the array size is 16, the key's hash code will be divided by 16 & the remainder will be the index.
+
+Step 3 :Storing in the bucket
+======
+The key-value pair is stored in the bucket at the calculated index. Each bucket can hold multiple key-value pair
+(this is called a collision handling mechanism,handled through linkedList or balanced binary search tree(red-black)- self balancing binary search tree
+
+How HashMap Retries Data
+------------
+when we call get(key), the hashmap follows these steps :
+1. Hashing the key: similar to insertion, the key is hashed using same hash function to calculate its hash code
+2. finding the index: hash code is used to find the index of the bucket where key-value pair is stored
+3. Searching in the bucket: once the correct bucket is found, it checks for the key in that bucket, if it finds the key,
+    it returns the associated data, otherwise return null
+
+Handling Collision
+----------
+Since different keys can generate the same index(called a collision),
+HashMap uses a technique to handle this situation. Java's HashMap uses LinkedList(or balanced trees after java 8) for this
+It multiple key-value pair map to the same bucket, they are stored in a linked list inside the bucket.
+When a key-value pair is retrieved, the hashmap traverses the linked list, checking each key until it finds a match.
+**************************
+hashmap internal array size 16(default), certain load factor(default is 0.75
+The default size if array is 16, so when more than 12 elements(16*0.75) are inserted, then hashmap will resize.
+----------------
+time complexity
+=====Hashmap provides constant time O(1) performance for basic operation like put/get(assuming no collisions)
+if there are many collisions, & many entries are stored in the bucket, the performance can degrade to O(n),
+where n is the number of elements in that bucket.
+But after java 8, if there are too many elements in a bucket,
+Hashmap switches to a balanced tree instead of a linked list to ensure better performance O(log n).
+----=======
+put---Average-case:O(1),worst-case :O(log n)
+get--Average-case:O(1),worst-case :O(log n)
+remove--Average-case:O(1),worst-case :O(log n)
+containsKey--Average-case:O(1),worst-case :O(log n)
+containsValue--Average-case:O(n),worst-case :O(n),(because linear search)
+size--Average-case:O(1),worst-case :O(1)
+
+----------
+mainly used hashcode() & equals()--for check equality in key

@@ -1,0 +1,39 @@
+---Threads---
+Q.1 concurrency in concurrency in java ? why is there need for concurrency ?
+---> concurrently in java is achieved using threads, execution, synchronizations, logs & concurrent collections.
+-- It allows multiple tasks to run tasks to run at the same time. we need concurrency to improve performance, better CPU utilization, faster response time & handle multiple users take efficiently in realtime applications.
+
+Q.2 How can return or handle result for async process ?
+--> we can handle results from asynchronous processes using feature & completable future. Future allow us to retrieve results later by calling get() method. completable future is more powerful as it support callback and chaning & handling success/ failure without blocking the main method.
+
+Q.3 what is supply method in completablefuture?
+-> so the supply method in completable future is used - when we want to run a task asynchronously and return result. It accept a supplier() function, execute it in a separate thread & later provides a result without blocking the main thread.
+
+Q. 4 how is completable future different from future ? which should be preffered in a spring boot application environment ?
+-> future only allows us to wait & fetch result using get() method which block the thread. where as
+completable future is more powerful, it supports non-blocking calls, chaining, callbacks & better execution handling. In springboot env completable future is prefered because it improves the performance, scalability and clean async processing.
+
+Q.5 how to avoid deadlocks & which should be prefered more & why between atomic variables & volatile keywords ?
+-> by maintaining a proper lock order, minimizing synchronized blocks using timeouts and avoiding nested locks & talking about atomic variables and volatile keywords,
+atomic variables are preffered because provide thread safe, atomic operations using SAS, while
+volatile only ensure visibility not atomicity.
+
+Q. 6 countdown latch and cynclic barrier & how does both differ from each other ?
+--> both are synchronization tools in java
+countdown latch allows one/more threads to wait until other threads finish their task & it can be used only one.
+cyclic barrier lets multiple threads waits for each other and can be used multiple time.
+
+Q.7 If cyclic barrier reuses threads, is it same as thread pool ?
+--> so even though cyclic barrier reuses threads, it is not same as thread pool. It only synchronizes threads making them wait at a common point, A thread pool manages, creates resuses & schedule threads for executing task which cyclic barrier does not do.
+
+Q.locking technique(Optmistic locking/pecimetic locking)
+
+==HashMap Internal working===
+Step 1 = hashcode determine
+Step 2 = calculatinf the bucket index
+Step 3 = storing in the bucket
+-- for retrive
+Step 1 :hashing the key.
+Step 2: finding the index.
+Step 3:searching the bucket.
+

@@ -1,0 +1,94 @@
+============************==========
+Collection Framework Detailed Information
+============************==========
+Q. what is a  Collection ?
+--> Represent a group of objects, know as its elements(String,object,Wrapper classes).
+
+Q. Before collection framework how you manage the objects ?
+--> java uses to rely on a classes like Vector, Stack, Hashtable, & arrays to store & manipulate group of objects.
+
+Q. Why collection framework is introduced in java ?
+--> in Java classes have drawbacks and inconsistency, Lack of inter-operability, No common Interface.
+
+Q. after Collection introduce changes?
+--> use used Unified architecture, Inter-operability, Reusability, Efficiency(Searching&sorting)
+
+Q. Collection framework interfaces ?
+--> Collection - List - Set - Queue - Deque- Map
+Collection it root interface, comes from java.util package
+List= ordered collectio,duplicate
+set= unorder,no duplicate,one null
+
+Q. Collection Hierarchy ?
+--> Collection framework is organised into a core hierarchy wher core interface & implementations extends interfaces.
+
+Q. Collection interface root interface ?
+--> Iterable(kind of loop for iterate collection)
+
+Q. Set interface implementation classes ?
+-> Arraylist, Linkedlist, vector, Stack, CopyOnWriteArrayList
+
+Q. Map interface implementation classes ?
+-> Hashmap, LinkedhashMap, TreeMap, SortedMap, NavigableMap, ConcurrentHashMap
+
+Q. Set interface implementation classes ?
+--> HashSet, LinkedHashSet, TreeSet, EnumSet, ConcurrentSkipListSet, SortedSet, CopyOnWriteArraySet
+
+Q. Queue interface implementation classes ?
+--> LinkedList, PriorityQueue,Deque(ArrayDeque, linkedlist,concurrentLinkedDeque),BlockingQueue,LinkedBlockingQueue, PriorityBlockingQueue, synchronousQueue, DelayQueue, ConcurrentLinkedQueue
+
+Q. when we use list interface?
+-->	 part of java.util package, 
+	sub interface of collection framework
+	provide ordered collection elements(sequence)
+	can contain duplicate elements.
+	
+List interface implementation by several classes in the java collection framework, such as ArrayList, LinkedList, Vector, Stack
+==Features of list interface ( Order prevention, index-based access, allow duplicate)
+
+=======
+ArrayList
+=======
+Arraylist internal data structure is dynamic array, default capacity = 10, increase with = 0.75
+ArrayList is dynamically increase size(resizable).
+Resizable-array implementation of the List
+ Implements all optional list operations, and permits all elements, including null. In addition to implementing the List interface, this class provides methods to manipulate the size of the array that is used internally to store the list. (This class is roughly equivalent to Vector, except that it is unsynchronized.)
+
+Internal working of arraylist
+--------
+Unlike a regular array, which has a fixed size, an arraylist can grow and shrink as elements are added or removed. This is dynamic resizing is achieved by creating a new array when the current elements  to the new array.
+
+Adding elements, when we add elements to arraylist, this steps occur
+1. Check capacity (default is 10)
+2. Resize if necessary (usually 1.5 times the current capacity)
+3. Add the Elements
+
+Resizing the Array
+1. Initial Capacity : default capacity 10
+2. Growth factor : 1.5 times the old array
+3. Copying Elements: Copied to new array, which is an O(n) operation,
+
+Removing Elements
+1. Check bounds: arraylist first check if the index is withing valid range
+2. Remove the Elements : element shifted right to left
+3. Reduce size : decrement by 1.
+
+capacity we can check using reflection
+
+
+// Create arraylist
+// which type of data add
+// Adding elements to the end of the list, default added end
+// Adding an element at a specific index, shifted to the right
+// adding arraylist withing arraylist using addAll() method
+// list also convert into array using list.toArray();
+
+Time Complexity
+1. Access by index(get) O(1)
+2. Adding an element is O(n) in the worst case when resizing occurs
+3. Removing elements can be 0(n) because it may involve shifting elements
+4. Iteration is 0(n)
+
+
+
+

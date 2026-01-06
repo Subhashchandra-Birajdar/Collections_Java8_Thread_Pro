@@ -1,0 +1,36 @@
+Vector
+=======
+1. Vector is part of java.util package
+2. It is a legacy class in java & implement List interface
+3. It was introduced in JDK 1.0 before collection framework
+4. Vector all method Synchronized(thread-safe), now it is part of collection framework
+5. due to it's synchronization overhead, it's generally recommended to use other modern alternatives like
+    arraylist in single threaded schenarios.
+6. Vector is still useful in certain situation, particularly in multi-threaded environments where
+    thread-safety is a concern.
+
+Key features of Vector
+=============
+1. Dynamic array: like arraylist,Vector is dynamic array that grows automatically when more elements are added than its current capacity.
+2. Synchronized: all methods are synchronized, which makes it thread-safe. This means multiple threads can work on a vector without the risk of
+                  corrupting data, however, this can introduce performance overhead in single-threaded environments.
+3. Legacy class: Vector is part of Java's Original release, considered a legacy class, generally recommended arraylist in single-threaded env due to
+                performance considerations.
+4. Resing mechanism: current capacity is exceeded, it doubles its size by default for increases by a specific capacity Increment if provided
+5. Random access: Similar to array & arrayList, allows random access to elements, making it efficient for accessing elements using an index.
+
+Constructor of vector
+==========
+Vector(): creates a vector with an initial capacity of 10.
+Vector(int initialCapacity): creates a vector with a specified initial capacity.
+Vector(int initialCapacity, int capacityIncrement): creates a vector with an initial capacity and capacity increment
+                                                    (how much the vector should grow when its capacity is exceeded)
+Vector(Collection<?extends E> c) : Creates a vector containing the elements of the specified collection.
+
+Important Point of Vector
+===============
+1. Vector is legacy synchronized collection class that implements the list interface
+2. It behaves like a dynamic array and grows as needed
+3. it provides thread-safety but with a performance cost, in a single threaded environments
+4. in modern applications, arraylist or concurrent alternatives like CopyOnWriteArrayList are typically preferred
+   over Vector unless thread safety is a priority.
